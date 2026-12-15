@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-assoc-2011-usa-acc
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.accbasicchemicalsrulecatalog.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-assoc-2011-usa-acc")
+  (:iri-base "https://itonami.cloud/ns/acc-basic-chemicals-rule-catalog#")
+
+  (class :acc-basic-chemicals-rule-catalog/IndustryRuleStatement
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/ruleCode :acc-basic-chemicals-rule-catalog/title :acc-basic-chemicals-rule-catalog/fullText :acc-basic-chemicals-rule-catalog/effectiveDate :acc-basic-chemicals-rule-catalog/revisionCount :acc-basic-chemicals-rule-catalog/isEnforceable])
+    (:invariant "An IndustryRuleStatement can only be created or modified by an actor whose role is association-compliance-governor; the audit ledger must co")
+    (:meaning "Establishes that only the American Chemistry Council governance body may publish or amend industry rule statements; unauthorized modificatio"))
+
+  (class :acc-basic-chemicals-rule-catalog/MemberOrganization
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/legalName :acc-basic-chemicals-rule-catalog/jurisdictionCode :acc-basic-chemicals-rule-catalog/membershipTier :acc-basic-chemicals-rule-catalog/joinedDate :acc-basic-chemicals-rule-catalog/complianceScore :acc-basic-chemicals-rule-catalog/isActive])
+    (:invariant "A ComplianceObligation must have non-null references to both an IndustryRuleStatement and a MemberOrganization, and both referenced objects")
+    (:meaning "Ensures that every compliance obligation must reference exactly one active industry rule statement and exactly one active member organizatio"))
+
+  (class :acc-basic-chemicals-rule-catalog/ComplianceObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/obligationCode :acc-basic-chemicals-rule-catalog/dueDate :acc-basic-chemicals-rule-catalog/status :acc-basic-chemicals-rule-catalog/evidenceUrl :acc-basic-chemicals-rule-catalog/penaltyAmount :acc-basic-chemicals-rule-catalog/isWaived])
+    (:invariant "AuditLedgerEntry records are immutable once written; each entry's chainIndex must equal the previous entry's chainIndex + 1, and payloadHash")
+    (:meaning "Guarantees that audit ledger entries are append-only and tamper-evident through cryptographic chaining."))
+
+  (class :acc-basic-chemicals-rule-catalog/IsicClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/isicCode :acc-basic-chemicals-rule-catalog/sectorName :acc-basic-chemicals-rule-catalog/revisionYear :acc-basic-chemicals-rule-catalog/parentCode :acc-basic-chemicals-rule-catalog/coverageLevel])
+    (:invariant "An IsicClassification's parentCode, if non-null, must resolve to an existing IsicClassification with a lower or equal revisionYear; no cycle")
+    (:meaning "Maintains referential integrity within the ISIC classification hierarchy to prevent orphaned or circular code references."))
+
+  (class :acc-basic-chemicals-rule-catalog/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/eventTimestamp :acc-basic-chemicals-rule-catalog/eventType :acc-basic-chemicals-rule-catalog/actorId :acc-basic-chemicals-rule-catalog/payloadHash :acc-basic-chemicals-rule-catalog/chainIndex])
+    (:invariant "The statementCount property of a PolicyStatementFamily must equal the count of IndustryRuleStatement objects linked to that family via indus")
+    (:meaning "Ensures that all rule statements within a policy family share a consistent theme and that the family's statementCount accurately reflects it"))
+
+  (class :acc-basic-chemicals-rule-catalog/PolicyStatementFamily
+    (:extends [:kotoba/Resource])
+    (:implements [:acc-basic-chemicals-rule-catalog/DomainGovernedArtifact])
+    (:primary-key :acc-basic-chemicals-rule-catalog/entityId)
+    (:required [:acc-basic-chemicals-rule-catalog/entityId :acc-basic-chemicals-rule-catalog/familyCode :acc-basic-chemicals-rule-catalog/theme :acc-basic-chemicals-rule-catalog/statementCount :acc-basic-chemicals-rule-catalog/lastUpdated :acc-basic-chemicals-rule-catalog/isActive])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A logical grouping of related industry rule statements under a common policy theme or regulatory domain."))
+
+  (relation :acc-basic-chemicals-rule-catalog/memberOrganizationHasObligation
+    (:from :acc-basic-chemicals-rule-catalog/MemberOrganization)
+    (:to :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:foreign-key :acc-basic-chemicals-rule-catalog/entityId))
+
+  (relation :acc-basic-chemicals-rule-catalog/complianceObligationReferencesRule
+    (:from :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:to :acc-basic-chemicals-rule-catalog/IndustryRuleStatement)
+    (:foreign-key :acc-basic-chemicals-rule-catalog/entityId))
+
+  (relation :acc-basic-chemicals-rule-catalog/industryRuleStatementBelongsToFamily
+    (:from :acc-basic-chemicals-rule-catalog/IndustryRuleStatement)
+    (:to :acc-basic-chemicals-rule-catalog/PolicyStatementFamily)
+    (:foreign-key :acc-basic-chemicals-rule-catalog/entityId))
+
+  (relation :acc-basic-chemicals-rule-catalog/industryRuleStatementClassifiedBy
+    (:from :acc-basic-chemicals-rule-catalog/IndustryRuleStatement)
+    (:to :acc-basic-chemicals-rule-catalog/IsicClassification)
+    (:foreign-key :acc-basic-chemicals-rule-catalog/entityId))
+
+  (relation :acc-basic-chemicals-rule-catalog/auditLedgerEntryRecordsEvent
+    (:from :acc-basic-chemicals-rule-catalog/AuditLedgerEntry)
+    (:to :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:foreign-key :acc-basic-chemicals-rule-catalog/entityId))
+
+  (action :acc-basic-chemicals-rule-catalog/publish-industry-rule
+    (:target :acc-basic-chemicals-rule-catalog/IndustryRuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new industry rule statement in the ACC catalog and emits an audit ledger entry recording the publication event."))
+
+  (action :acc-basic-chemicals-rule-catalog/assign-compliance-obligation
+    (:target :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a member organization to a specific industry rule statement, creating a binding compliance obligation with a due date."))
+
+  (action :acc-basic-chemicals-rule-catalog/update-obligation-status
+    (:target :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Changes the compliance status of an existing obligation (e.g., from under-review to compliant or non-compliant) and appends an audit entry."))
+
+  (action :acc-basic-chemicals-rule-catalog/grant-obligation-waiver
+    (:target :acc-basic-chemicals-rule-catalog/ComplianceObligation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally waives a compliance obligation for a member organization, recording the waiver decision in the audit ledger."))
+
+  (action :acc-basic-chemicals-rule-catalog/register-member-organization
+    (:target :acc-basic-chemicals-rule-catalog/MemberOrganization)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new member organization in the ACC council with initial membership tier and jurisdiction details."))
+
+  (action :acc-basic-chemicals-rule-catalog/classify-rule-by-isic
+    (:target :acc-basic-chemicals-rule-catalog/IndustryRuleStatement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Associates an industry rule statement with an ISIC classification code to enable sector-level filtering and analysis."))
+
+)
