@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { IndustryRuleStatement } from './IndustryRuleStatement.js';
+import type { Assoc2011UsaAccSchemeEntry } from './Assoc2011UsaAccSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace IsicClassification {
+export namespace Assoc2011UsaAccReceipt {
   export type PropertyKeys =
-    | 'coverageLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'parentCode'
-    | 'revisionYear'
-    | 'sectorName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly ruleStatements: $SingleLinkAccessor<IndustryRuleStatement>;
+    readonly schemeEntry: $SingleLinkAccessor<Assoc2011UsaAccSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoverageLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coverageLevel: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace IsicClassification {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace IsicClassification {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentCode'
+     *   display name: 'ReceiptId'
      */
-    readonly parentCode: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RevisionYear'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revisionYear: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SectorName'
+     *   display name: 'RootCid'
      */
-    readonly sectorName: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace IsicClassification {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<IsicClassification, IsicClassification.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Assoc2011UsaAccReceipt, Assoc2011UsaAccReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IsicClassification.Props = keyof IsicClassification.Props,
-  > = $Osdk.Instance<IsicClassification, OPTIONS, K>;
+    K extends keyof Assoc2011UsaAccReceipt.Props = keyof Assoc2011UsaAccReceipt.Props,
+  > = $Osdk.Instance<Assoc2011UsaAccReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof IsicClassification.Props = keyof IsicClassification.Props,
+    K extends keyof Assoc2011UsaAccReceipt.Props = keyof Assoc2011UsaAccReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface IsicClassification extends $ObjectTypeDefinition {
+export interface Assoc2011UsaAccReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'IsicClassification';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Assoc2011UsaAccReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: IsicClassification.ObjectSet;
-    props: IsicClassification.Props;
-    linksType: IsicClassification.Links;
-    strictProps: IsicClassification.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'IsicClassification';
-    description: 'An International Standard Industrial Classification code entry used to categorize industry segments within the catalog.';
-    displayName: 'ISIC Classification';
+    objectSet: Assoc2011UsaAccReceipt.ObjectSet;
+    props: Assoc2011UsaAccReceipt.Props;
+    linksType: Assoc2011UsaAccReceipt.Links;
+    strictProps: Assoc2011UsaAccReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Assoc2011UsaAccReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ASSOC-2011-USA-ACC.';
+    displayName: 'ASSOC-2011-USA-ACC Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface IsicClassification extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ruleStatements: $ObjectMetadata.Link<IndustryRuleStatement, false>;
+      schemeEntry: $ObjectMetadata.Link<Assoc2011UsaAccSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoverageLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      coverageLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface IsicClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface IsicClassification extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'OntologyVerificationState'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentCode'
+       *   display name: 'ReceiptId'
        */
-      parentCode: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevisionYear'
+       *   display name: 'RepositoryAnchorId'
        */
-      revisionYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SectorName'
+       *   display name: 'RootCid'
        */
-      sectorName: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface IsicClassification extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.IsicClassification';
+    rid: 'ri.Assoc2011UsaAccReceipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const IsicClassification = {
+export const Assoc2011UsaAccReceipt = {
   type: 'object',
-  apiName: 'IsicClassification',
+  apiName: 'Assoc2011UsaAccReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.IsicClassification',
+    rid: 'ri.Assoc2011UsaAccReceipt',
   },
-} satisfies IsicClassification & { internalDoNotUseMetadata: { rid: string } } as IsicClassification;
+} satisfies Assoc2011UsaAccReceipt & { internalDoNotUseMetadata: { rid: string } } as Assoc2011UsaAccReceipt;
